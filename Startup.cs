@@ -23,12 +23,12 @@ namespace PizzaCore {
     public void ConfigureServices(IServiceCollection services) {
       // Add and configure the application database context
       services.AddDbContext<UserIdentityContext>(options =>
-        options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"))
+        UseDatabase(options, "DefaultConnection", "PizzaCoreIdentity.db")
       );
 
       // Add and configure the PizzaCore database context
       services.AddDbContext<PizzaCoreContext>(options => {
-        options.UseSqlServer(Configuration.GetConnectionString("PizzaCoreConnection"));
+        UseDatabase(options, "PizzaCoreConnection", "PizzaCore.db");
       });
 
       // Configure user options
@@ -90,6 +90,14 @@ namespace PizzaCore {
 
       // Enforce lowercase routing
       services.Configure<RouteOptions>(options => options.LowercaseUrls = true);
+    }
+
+    // LocalDB only exists on Windows, so use a local SQLite file on macOS and Linux
+    private void UseDatabase(DbContextOptionsBuilder options, string connectionName, string sqliteFile) {
+      if (OperatingSystem.IsWindows())
+        options.UseSqlServer(Configuration.GetConnectionString(connectionName));
+      else
+        options.UseSqlite($"Data Source={sqliteFile}");
     }
 
     // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

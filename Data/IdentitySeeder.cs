@@ -15,6 +15,8 @@ namespace PizzaCore.Data {
     }
 
     public async Task SeedAsync() {
+      // Create the database before reading any roles from it
+      context.Database.EnsureCreated();
       await SeedRoles();
       await SeedUsers();
     }
@@ -37,7 +39,6 @@ namespace PizzaCore.Data {
     }
 
     public async Task SeedUsers() {
-      context.Database.EnsureCreated();
       await CreateUser("owner@example.com", "Password123!", "Owner", "Service", "Staff");
       await CreateUser("manager@example.com", "Password123!", "Manager", "Service", "Staff");
       await CreateUser("cook@example.com", "Password123!", "Cook", "Staff");

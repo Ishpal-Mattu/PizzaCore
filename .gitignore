@@ -329,3 +329,7 @@ ASALocalRun/
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
 
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
